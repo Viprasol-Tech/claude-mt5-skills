@@ -1,0 +1,26 @@
+{
+  "name": "claude-mt5-skills",
+  "description": "Free Claude Code skills for MetaTrader 5 and MQL5: order execution, Strategy Tester and optimisation, code checks the compiler does not do, MQL4 to MQL5 porting, indicators, the Python API, and deployment.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "mt5-lab",
+      "source": "./plugins/mt5-lab",
+      "description": "7 skills: mt5-trade-execution, mt5-strategy-tester, mql5-code-check, mql4-to-mql5, mt5-indicators, mt5-python and mt5-deployment, with an MQL5 linter, an optimisation-results analyser and compiled MQL5 templates.",
+      "category": "finance",
+      "tags": [
+        "metatrader5",
+        "mql5",
+        "mt5",
+        "expert-advisor",
+        "mql4",
+        "strategy-tester",
+        "forex",
+        "algorithmic-trading"
+      ]
+    }
+  ]
+}

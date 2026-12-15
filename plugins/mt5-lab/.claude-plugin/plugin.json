@@ -1,0 +1,25 @@
+{
+  "name": "mt5-lab",
+  "displayName": "MT5 Lab",
+  "version": "1.0.0",
+  "description": "Claude Code skills for MetaTrader 5 and MQL5 development: reliable order execution (filling modes, stops level, return codes), Strategy Tester settings and optimisation analysis, a linter for bugs the compiler accepts, MQL4 to MQL5 porting, indicators without repainting, the MetaTrader5 Python package, and running and publishing EAs.",
+  "author": {
+    "name": "Viprasol Tech",
+    "email": "support@viprasol.com",
+    "url": "https://viprasol.com"
+  },
+  "homepage": "https://github.com/Viprasol-Tech/claude-mt5-skills",
+  "repository": "https://github.com/Viprasol-Tech/claude-mt5-skills",
+  "license": "MIT",
+  "keywords": [
+    "metatrader5",
+    "mql5",
+    "mt5",
+    "expert-advisor",
+    "mql4",
+    "strategy-tester",
+    "forex",
+    "algorithmic-trading",
+    "claude-code-skills"
+  ]
+}
