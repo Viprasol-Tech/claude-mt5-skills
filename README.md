@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude MT5 Skills: find the MQL5 bugs the compiler accepts." width="100%">
 
-### Claude Code skills for MetaTrader 5 and MQL5
+# Claude MT5 Skills: MetaTrader 5 and MQL5
+
+Claude Code skills for MetaTrader 5 and MQL5.
 
 **Order execution · Strategy Tester and optimisation · a linter for bugs the compiler accepts · MQL4 to MQL5 · indicators that do not repaint · Python · VPS and MQL5 Market**<br>
 "0 errors, 0 warnings" is where the work starts.
@@ -13,7 +15,7 @@
 [![Skills](https://img.shields.io/badge/skills-7-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-mt5-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-mt5-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [See it work](#-see-it-work) · [MCP](#-with-the-official-metatrader-mcp-servers) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [See it work](#-see-it-work) · [MCP](#-with-the-official-metatrader-mcp-servers) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -135,7 +137,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`, replacing
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-mt5-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`, replacing
 any existing skills with the same names)
 
 ```bash
@@ -156,6 +166,30 @@ know: which compiled code is still wrong, which backtest to distrust, how to por
 what the Market rejects. The skills use the servers when you have enabled them.
 
 ⚠️ The `terminal` server can also place trades. Connect it to a **demo** account.
+
+## ❓ Questions people ask
+
+### Why does MetaEditor return exit code 1 after a successful compile?
+
+As of December 2026, MetaEditor's exit code is reversed: it returns 1 after a successful compile and 0 after a failed one, tested on build 6380. MetaQuotes does not document the exit code, so it may change. The log is the reliable source, so always read it. `/log` writes the log beside the source in UTF-16, and `/utf8` writes UTF-8.
+[More on this](plugins/mt5-lab/skills/mql5-code-check/SKILL.md)
+
+### Why does my ported MT4 EA compile in MT5 but trade wrongly or never?
+
+A ported MQL4 EA can compile in MQL5 and still misbehave. A leftover `start()` compiles and never runs. `OrdersTotal()` counts pending orders only, so `if(OrdersTotal() == 0) trade.Buy(...)` compiles, sees 0 forever and can buy on every tick. Open trades are counted by `PositionsTotal()`. Also, `iMA(...)` now returns a handle, not a price.
+[More on this](plugins/mt5-lab/skills/mql4-to-mql5/SKILL.md)
+
+### What does MT5 error 10030 invalid fill mean and which filling mode do I use?
+
+Error 10030 means the filling mode is wrong. The symbol's flags and the order's values are different numbers: Fill or Kill is flag 1 and value 0, Immediate or Cancel is flag 2 and value 1, Book or Cancel is flag 4 and value 3, and Return has no flag and value 2. On market execution, FOK or IOC only if flagged, never Return.
+[More on this](plugins/mt5-lab/skills/mt5-trade-execution/SKILL.md)
+
+### Why do my MT5 Strategy Tester results change after build 6380?
+
+Build 6380 (3 December 2026) fixed commission, swap, stop-out and the M1 OHLC price sequence in the Strategy Tester, so results can differ from older builds. Terminals update themselves. After an update, recompile, rerun one known backtest and compare. Repeat old baselines after a terminal update.
+[More on this](plugins/mt5-lab/skills/mt5-strategy-tester/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
