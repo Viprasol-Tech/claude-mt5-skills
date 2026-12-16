@@ -184,6 +184,7 @@ Corrections that cite the MQL5 documentation or a build's release notes are the 
 valuable contribution, and so are false alarms from the linter. See
 [CONTRIBUTING.md](CONTRIBUTING.md) and run `python tests/validate_repo.py` before opening
 a PR. More free Claude Code packs from Viprasol:
+[claude-youtube-analytics-skills](https://github.com/Viprasol-Tech/claude-youtube-analytics-skills) ·
 [claude-trading-risk-skills](https://github.com/Viprasol-Tech/claude-trading-risk-skills) ·
 [claude-execution-tca-skills](https://github.com/Viprasol-Tech/claude-execution-tca-skills) ·
 [claude-backtesting-skills](https://github.com/Viprasol-Tech/claude-backtesting-skills) ·
